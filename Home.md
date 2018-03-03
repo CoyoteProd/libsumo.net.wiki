@@ -47,7 +47,7 @@ But it can control Posture, Animation and Jump:
 `Jump(SumoEnum.Jump JumpType)`
 
 About Jump, Jumping drone can kick in object. For that, Use `Posture.Kicker` and call `JumpLoad()` to compress Spring
-to release Spring and _kick_ call `Jump(SumoEnum.Jump.LongJump)`
+to release Spring and "kick" call `Jump(SumoEnum.Jump.LongJump)`
 
 ### Using Events
 #### Video
