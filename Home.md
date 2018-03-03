@@ -34,8 +34,9 @@
 ### Moving
 SumoController offer basic move of jumping drone:
 
-`Move(sbyte speed, sbyte turn)` to forward and turn
-`QuickTurn(float Angle)` to quick turn of a Radian Angle
+use `Move(sbyte speed, sbyte turn)` to forward and turn
+
+use `QuickTurn(float Angle)` to quick turn of a Radian Angle
 
 But it's can control Posture, Animation and Jump:
 
