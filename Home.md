@@ -38,7 +38,7 @@ use `Move(sbyte speed, sbyte turn)` to forward and turn
 
 use `QuickTurn(float Angle)` to quick turn of a Radian Angle
 
-But it's can control Posture, Animation and Jump:
+But it can control Posture, Animation and Jump:
 
 `Postures(SumoEnum.Posture Posture)`
 
