@@ -31,6 +31,23 @@
 	ctrl.Disconnect();
 	ctrl.Dispose();
 
+### Moving
+SumoController offer basic move of jumping drone:
+
+`Move(sbyte speed, sbyte turn)` to forward and turn
+`QuickTurn(float Angle)` to quick turn of a Radian Angle
+
+But it's can control Posture, Animation and Jump:
+
+`Postures(SumoEnum.Posture Posture)`
+
+`Animation(SumoEnum.Animation Animation)`
+
+`Jump(SumoEnum.Jump JumpType)`
+
+About Jump, Jumping drone can kick in object. For that, Use `Posture.Kicker` and call `JumpLoad()` to compress Spring
+to release Spring and _kick_ call `Jump(SumoEnum.Jump.LongJump)`
+
 ### Using Events
 #### Video
 SumoController have many events that drone sent.
@@ -70,6 +87,7 @@ Then use properties of `SumoEventArgs` to get correct value
 	public int Rssi { get; set; }	
 	public sbyte Speed { get; set; }
 	public sbyte Turn { get; set; }
+
 
 ### Using Piloting Class: 
 
