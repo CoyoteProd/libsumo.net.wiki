@@ -89,5 +89,27 @@ Then use properties of `SumoEventArgs` to get correct value
 	public sbyte Turn { get; set; }
 
 
-### Using Piloting Class: 
+### Using SumoKeyboardPiloting Class: 
+`SumoKeyboardPiloting` offer a ready to use Keyboard Hooker, Speed and Turn Acceleration and Deceleration algorithm, Ready to expand Keyboard Mapping...
+For that, just let `SumController` to instanciate `SumoKeyboardPiloting` class by using the constructor `SumoController(out SumoKeyboardPiloting piloting);`          
 
+After that you have to connect `piloting.Move` event to your handler and use the pre-calculated speed and turn value `controller.Move(e.Speed, e.Turn);` to move your drone.
+#### Expand Key control
+To respond to other key action, simply connect `piloting.KeyboardKeysAvailable` event and _switch()_ on `KeyboardEventArgs.CurrentKey`
+
+	private void Piloting_KeyboardKeysAvailable(object sender, KeyboardEventArgs e)
+	{            
+		HookUtils.VirtualKeyStates key = e.CurrentKey;
+		bool IsPressed = e.IsPressed;
+
+		switch((int)key)
+		{
+			// Postures
+			case ((int)HookUtils.VirtualKeyStates.VK_F1): // Normal
+				controller.Postures(LibSumo.Net.Protocol.SumoEnum.Posture.jumper);
+				break;
+use _Ascii_ code for Normal keys
+
+			// Quick Turn
+			case (0x57): // Letter w
+				controller.QuickTurn(ToRadians(180)); //Quick turn right
