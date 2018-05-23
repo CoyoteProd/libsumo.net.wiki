@@ -114,3 +114,11 @@ use _Ascii_ code for Normal keys
 			// Quick Turn
 			case (0x57): // Letter w
 				controller.QuickTurn(ToRadians(180)); //Quick turn right
+
+#### Multiple Drones
+
+You can connect many drone to the same Wifi for that simply use https://github.com/CoyoteProd/Jumping-PEAP project to connect your drones to your favorites wifi router.
+Then you can create a `ListOfDevices = new List<MiniDevice>();` which contains drones name then pass the array to controller : `controller = new SumoController(out piloting, listOfName, true);`
+
+After that the controller callback notify you with the drone name discovered.
+See SumoApplication for more details
